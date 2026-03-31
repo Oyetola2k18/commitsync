@@ -6,7 +6,9 @@ import { useAuth } from "@/hooks/useAuth";
 import { Avatar, NeonButton, GlassCard } from "@/components/ui";
 import AppShell from "@/components/AppShell";
 import { Camera, Save, User, FileText, Shield, LogOut, CheckCircle2 } from "lucide-react";
-import { signOut } from "@/lib/firebase/client";
+
+import { signOut } from "firebase/auth";
+import { auth } from "@/lib/firebase/client";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import toast from "react-hot-toast";
@@ -69,7 +71,7 @@ function SettingsContent() {
   };
 
   const handleSignOut = async () => {
-    await signOut();
+    await signOut(auth); // ✅ correct
     router.push("/");
   };
 
